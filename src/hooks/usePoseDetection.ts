@@ -115,24 +115,39 @@ export const usePoseDetection = ({
   useEffect(() => { currentScoreRef.current = currentScore }, [currentScore])
   useEffect(() => { onPresenceChangeRef.current = onPresenceChange }, [onPresenceChange])
 
-  /** MediaPipe 初期化 */
+  /** MediaPipe 初期化（GPU失敗時はCPUへ自動フォールバック） */
   const initPoseLandmarker = useCallback(async () => {
     if (poseLandmarkerRef.current) return
+
     const vision = await FilesetResolver.forVisionTasks(
-      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm',
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm',
     )
-    poseLandmarkerRef.current = await PoseLandmarker.createFromOptions(vision, {
-      baseOptions: {
-        modelAssetPath:
-          'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
-        delegate: 'GPU',
-      },
-      runningMode: 'VIDEO',
+
+    const modelAssetPath =
+      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+
+    const commonOptions = {
+      runningMode: 'VIDEO' as const,
       numPoses: 1,
       minPoseDetectionConfidence: 0.5,
       minPosePresenceConfidence: 0.5,
       minTrackingConfidence: 0.5,
-    })
+    }
+
+    // まず GPU で試みる
+    try {
+      poseLandmarkerRef.current = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath, delegate: 'GPU' },
+        ...commonOptions,
+      })
+    } catch {
+      // GPU が使えない環境（Windows + 一部GPU）は CPU にフォールバック
+      console.warn('GPU delegate failed, falling back to CPU')
+      poseLandmarkerRef.current = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath, delegate: 'CPU' },
+        ...commonOptions,
+      })
+    }
   }, [])
 
   /** 1フレーム処理 */
