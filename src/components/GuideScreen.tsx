@@ -15,7 +15,7 @@ const GuideScreen: React.FC<GuideScreenProps> = ({ page, onNext }) => (
       <img src={logoUrl} alt="デスク姿勢コーチ" className="guide-logo" />
       <div>
         <h1 className="guide-title">デスク姿勢コーチ</h1>
-        <p className="guide-company-small">provided by 合同会社リベルダード</p>
+        <p className="guide-company-small">provided by YUSUKE TSUYAMA</p>
       </div>
     </header>
 

@@ -97,7 +97,7 @@ function App() {
         <img src={logoUrl} alt="デスク姿勢コーチ" className="app-logo" />
         <div className="app-header-text">
           <h1 className="app-title">デスク姿勢コーチ</h1>
-          <p className="app-company">provided by 合同会社リベルダード</p>
+          <p className="app-company">provided by YUSUKE TSUYAMA</p>
         </div>
       </header>
 
@@ -147,7 +147,7 @@ function App() {
           <p className="app-footer-fps">検出レート: {fps}fps（良い姿勢ほど省電力）</p>
         )}
         <p className="app-footer-contact">
-          本アプリの不具合が発生した場合、弊社 <a href="mailto:info@liberdade.sakura.ne.jp">info@liberdade.sakura.ne.jp</a> へお問い合わせください。
+          本アプリの不具合が発生した場合、運営者（YUSUKE TSUYAMA）<a href="mailto:tsuyama1208@gmail.com">tsuyama1208@gmail.com</a> へお問い合わせください。
         </p>
       </footer>
     </div>
