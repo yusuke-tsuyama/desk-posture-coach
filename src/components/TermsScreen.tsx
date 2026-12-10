@@ -89,7 +89,7 @@ const TermsScreen: React.FC<TermsScreenProps> = ({ onAgree }) => (
         <p>運営者は、取得した情報を第三者に販売・提供・開示しません。</p>
 
         <h3 className="terms-sub">第8条　お問い合わせ</h3>
-        <p>運営者：YUSUKE TSUYAMA（個人）<br />メールアドレス：tsuyama1208@gmail.com</p>
+        <p>運営者：YUSUKE TSUYAMA（個人）<br />メールアドレス：la-promenade@hotmail.co.jp</p>
 
         <p className="terms-notice">最終更新日：2026年12月2日</p>
       </section>

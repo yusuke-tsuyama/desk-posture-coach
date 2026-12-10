@@ -147,7 +147,7 @@ function App() {
           <p className="app-footer-fps">検出レート: {fps}fps（良い姿勢ほど省電力）</p>
         )}
         <p className="app-footer-contact">
-          本アプリの不具合が発生した場合、運営者（YUSUKE TSUYAMA）<a href="mailto:tsuyama1208@gmail.com">tsuyama1208@gmail.com</a> へお問い合わせください。
+          本アプリの不具合が発生した場合、運営者（YUSUKE TSUYAMA）<a href="mailto:la-promenade@hotmail.co.jp">la-promenade@hotmail.co.jp</a> へお問い合わせください。
         </p>
       </footer>
     </div>
